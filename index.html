@@ -50,11 +50,12 @@ function render(){
   const needBest=(total-n*20)/30;
   const needNew=(total-b*30)/20;
   const cur=(b*30+n*20)/50;
-  out.innerHTML=
-    '必要合計：<b>'+fmt(total,2)+'</b><br>'+
-    'NEW平均 '+fmt(n,4)+' のとき、必要なBEST平均：<b>'+fmt(needBest,4)+'</b>（今との差 '+diff(needBest-b)+'）<br>'+
-    'BEST平均 '+fmt(b,4)+' のとき、必要なNEW平均：<b>'+fmt(needNew,4)+'</b>（今との差 '+diff(needNew-n)+'）<br>'+
-    '今の入力でのRATING：<b>'+fmt(cur,4)+'</b>';
+  let lines=['必要合計：<b>'+fmt(total,2)+'</b>'];
+  if(isFinite(n)) lines.push('NEW平均 '+fmt(n,4)+' のとき、必要なBEST平均：<b>'+fmt(needBest,4)+'</b>'+(isFinite(b)?'（今との差 '+diff(needBest-b)+'）':''));
+  if(isFinite(b)) lines.push('BEST平均 '+fmt(b,4)+' のとき、必要なNEW平均：<b>'+fmt(needNew,4)+'</b>'+(isFinite(n)?'（今との差 '+diff(needNew-n)+'）':''));
+  if(isFinite(b)&&isFinite(n)) lines.push('今の入力でのRATING：<b>'+fmt(cur,4)+'</b>');
+  if(!isFinite(t)) lines=['目標RATINGを入れてね'];
+  out.innerHTML=lines.join('<br>');
 }
 for(const k in els) els[k].addEventListener('input',render);
 render();
